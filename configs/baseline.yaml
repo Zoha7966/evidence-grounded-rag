@@ -1,0 +1,17 @@
+# Experiment config: record every setting so results are reproducible
+experiment: baseline
+seed: 42
+data:
+  pdf: data/raw/attention_is_all_you_need.pdf   # place file here (not committed)
+  eval_file: data/eval/questions.jsonl
+chunking:
+  strategy: fixed_words
+  chunk_size: 120
+  overlap: 20
+embedding:
+  model: TODO_fill_exact_model_name   # must match at index time AND query time
+retrieval:
+  method: dense
+  top_k: 5
+generation:
+  model: qwen2.5:1.5b
