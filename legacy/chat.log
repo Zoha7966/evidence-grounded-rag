@@ -1,0 +1,8 @@
+2026-09-21 11:01:08,856 - INFO - Model selected: qwen2.5:1.5b
+2026-09-21 11:01:08,857 - INFO - Prompt length: 34 characters
+2026-09-21 11:01:08,858 - INFO - Sending request to Ollama
+2026-09-21 11:01:28,183 - INFO - Request successful. Response length: 702 characters
+2026-09-21 11:02:49,892 - INFO - Model selected: unknown-model
+2026-09-21 11:02:49,892 - INFO - Prompt length: 5 characters
+2026-09-21 11:02:49,893 - INFO - Sending request to Ollama
+2026-09-21 11:02:51,990 - ERROR - Request failed: model 'unknown-model' not found
