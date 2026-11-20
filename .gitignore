@@ -9,3 +9,5 @@ chroma*/
 .pytest_cache/
 data/raw/*.pdf
 results/*.tmp
+
+*.pdf
