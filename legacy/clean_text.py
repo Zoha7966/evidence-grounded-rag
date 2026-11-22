@@ -9,10 +9,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 def clean(text: str, dehyphenate: bool = True) -> str:
     text = unicodedata.normalize("NFKC", text)  # ligatures: ﬁ -> fi
-    text = re.sub(r"[ \t]+", " ", text)
     if dehyphenate:
-        # heuristic: "simu- lation" -> "simulation" (can be wrong, e.g. "pre- and")
-        text = re.sub(r"(\w)- ([a-z])", r"\1\2", text)
+        # heuristic: "fil-\nters" -> "filters" (\s+ also matches the newline)
+        text = re.sub(r"(\w)-\s+([a-z])", r"\1\2", text)
+    text = re.sub(r"[ \t]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 

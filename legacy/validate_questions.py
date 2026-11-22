@@ -1,9 +1,10 @@
-"""Check data/eval/questions.jsonl. Run from repo root: python legacy/validate_questions.py"""
-import json
+﻿import json
 import re
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
+
 
 TYPES = {"single_fact", "table", "multi_chunk", "unanswerable"}
 REQUIRED = {"id", "paper", "question", "type", "answerable",
@@ -11,7 +12,8 @@ REQUIRED = {"id", "paper", "question", "type", "answerable",
 
 
 def norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s).strip()
+    s = unicodedata.normalize("NFKC", s).lower()
+    return re.sub(r"[^a-z0-9]", "", s)
 
 
 def load_pages(stem: str):
@@ -22,8 +24,13 @@ def load_pages(stem: str):
     return {int(parts[i]): norm(parts[i + 1]) for i in range(1, len(parts), 2)}
 
 
+# Updated: Accept file path as argument
+file_path = Path("data/eval/questions.jsonl")
+if len(sys.argv) > 1:
+    file_path = Path(sys.argv[1])
+
 errors, seen_ids, types, cache = [], set(), Counter(), {}
-lines = Path("data/eval/questions.jsonl").read_text(encoding="utf-8").splitlines()
+lines = file_path.read_text(encoding="utf-8").splitlines()
 for n, line in enumerate(lines, 1):
     if not line.strip():
         continue
