@@ -1,0 +1,10 @@
+run,method,chunk_size,overlap,total_chunks,n,hit@1,hit@5,hit@10,MRR
+bm25_c60_o20_noprefix,bm25,60,20,1452,28,0.5,0.821,0.857,0.646
+bm25_c120_o20_noprefix,bm25,120,20,582,28,0.607,0.821,0.857,0.692
+bm25_c180_o20_noprefix,bm25,180,20,365,28,0.607,0.893,1.0,0.717
+dense_c60_o20_noprefix,dense,60,20,1452,28,0.393,0.679,0.821,0.538
+dense_c120_o20_noprefix,dense,120,20,582,28,0.357,0.679,0.75,0.505
+dense_c180_o20_noprefix,dense,180,20,365,28,0.357,0.643,0.714,0.478
+hybrid_c60_o20_noprefix,hybrid,60,20,1452,28,0.429,0.821,0.893,0.598
+hybrid_c120_o20_noprefix,hybrid,120,20,582,28,0.536,0.821,0.929,0.665
+hybrid_c180_o20_noprefix,hybrid,180,20,365,28,0.464,0.821,0.929,0.634
