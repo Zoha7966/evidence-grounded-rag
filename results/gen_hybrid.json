@@ -1,0 +1,1422 @@
+{
+  "config": {
+    "model": "qwen2.5:1.5b",
+    "temperature": 0,
+    "num_ctx": 4096,
+    "seed": 42,
+    "retriever": "hybrid",
+    "chunk_size": 120,
+    "overlap": 20,
+    "top_k": 5,
+    "prompt_template": "You are a careful research assistant answering questions about a research paper.\n\nRULES:\n1. Answer using ONLY the supplied excerpts.\n2. Do not use outside knowledge or guess.\n3. If the excerpts do not contain enough evidence to answer, use exactly this answer:\n   \"Not found in the retrieved excerpts.\"\n   and return an empty sources list.\n4. Do not answer from your general knowledge.\n5. Cite only exact CHUNK IDs shown in the context (format: chunk_XXXX).\n6. Include only chunks that directly support your answer.\n7. Return valid JSON with exactly these fields:\n   \"answer\": string\n   \"sources\": list of strings\n\nQUESTION:\n{question}\n\nRETRIEVED EXCERPTS:\n{context}"
+  },
+  "per_question": [
+    {
+      "id": "atte_001",
+      "paper": "Attention_is_all_you_need",
+      "question": "How many parallel attention heads does the base model use?",
+      "answerable": true,
+      "expected_answer": "8",
+      "evidence_span": "In this work we employ h = 8 parallel attention layers, or heads.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0017",
+        "chunk_0016",
+        "chunk_0029",
+        "chunk_0059",
+        "chunk_0039"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"8 parallel attention layers, or heads\",\n  \"sources\": [\"chunk_0017\", \"chunk_0016\"]\n}",
+      "parsed_answer": "8 parallel attention layers, or heads",
+      "cited_chunk_ids": [
+        "chunk_0017",
+        "chunk_0016"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.5,
+        "valid_cited_ids": [
+          "chunk_0017",
+          "chunk_0016"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 3.35,
+      "prompt_eval_count": 1053,
+      "eval_count": 36
+    },
+    {
+      "id": "atte_002",
+      "paper": "Attention_is_all_you_need",
+      "question": "How many identical layers does the encoder stack have?",
+      "answerable": true,
+      "expected_answer": "6",
+      "evidence_span": "3.1 Encoder and Decoder Stacks Encoder: The encoder is composed of a stack of N = 6 identical layers.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0011",
+        "chunk_0010",
+        "chunk_0023",
+        "chunk_0027",
+        "chunk_0012"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"6\",\n  \"sources\": [\"chunk_0010\", \"chunk_0023\"]\n}",
+      "parsed_answer": "6",
+      "cited_chunk_ids": [
+        "chunk_0010",
+        "chunk_0023"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.5,
+        "valid_cited_ids": [
+          "chunk_0010",
+          "chunk_0023"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 2.1,
+      "prompt_eval_count": 1097,
+      "eval_count": 30
+    },
+    {
+      "id": "atte_003",
+      "paper": "Attention_is_all_you_need",
+      "question": "What dropout rate is used for the base model?",
+      "answerable": true,
+      "expected_answer": "0.1",
+      "evidence_span": "For the base model, we use a rate of Pdrop = 0.1.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0033",
+        "chunk_0035",
+        "chunk_0031",
+        "chunk_0041",
+        "chunk_0037"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"0.1\",\n  \"sources\": [\"chunk_0033\", \"chunk_0035\", \"chunk_0031\", \"chunk_0041\"]\n}",
+      "parsed_answer": "0.1",
+      "cited_chunk_ids": [
+        "chunk_0033",
+        "chunk_0035",
+        "chunk_0031",
+        "chunk_0041"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.25,
+        "valid_cited_ids": [
+          "chunk_0033",
+          "chunk_0035",
+          "chunk_0031",
+          "chunk_0041"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 3.44,
+      "prompt_eval_count": 1332,
+      "eval_count": 48
+    },
+    {
+      "id": "atte_004",
+      "paper": "Attention_is_all_you_need",
+      "question": "Which optimizer was used to train the models?",
+      "answerable": true,
+      "expected_answer": "Adam optimizer",
+      "evidence_span": "5.3 Optimizer We used the Adam optimizer [20] with\u03b21 = 0.9,\u03b22 = 0.98 and\u03b5 = 10\u22129.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0031",
+        "chunk_0036",
+        "chunk_0035",
+        "chunk_0030",
+        "chunk_0045"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"Adam optimizer\",\n  \"sources\": [\"chunk_0031\"]\n}",
+      "parsed_answer": "Adam optimizer",
+      "cited_chunk_ids": [
+        "chunk_0031"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 1.0,
+        "valid_cited_ids": [
+          "chunk_0031"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 1.73,
+      "prompt_eval_count": 1169,
+      "eval_count": 23
+    },
+    {
+      "id": "atte_005",
+      "paper": "Attention_is_all_you_need",
+      "question": "How many warmup steps were used for the learning rate?",
+      "answerable": true,
+      "expected_answer": "4000",
+      "evidence_span": "We used warmup_steps = 4000.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0031",
+        "chunk_0030",
+        "chunk_0035",
+        "chunk_0029",
+        "chunk_0037"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"4000\",\n  \"sources\": [\"chunk_0030\", \"chunk_0035\"]\n}",
+      "parsed_answer": "4000",
+      "cited_chunk_ids": [
+        "chunk_0030",
+        "chunk_0035"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0030",
+          "chunk_0035"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 2.54,
+      "prompt_eval_count": 1296,
+      "eval_count": 33
+    },
+    {
+      "id": "atte_006",
+      "paper": "Attention_is_all_you_need",
+      "question": "What value of label smoothing was used during training?",
+      "answerable": true,
+      "expected_answer": "\u03b5ls = 0.1",
+      "evidence_span": "Label Smoothing During training, we employed label smoothing of value \u03b5ls = 0.1 [36].",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0033",
+        "chunk_0031",
+        "chunk_0030",
+        "chunk_0036",
+        "chunk_0035"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"0.1\",\n  \"sources\": [\"chunk_0036\"]\n}",
+      "parsed_answer": "0.1",
+      "cited_chunk_ids": [
+        "chunk_0036"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0036"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 1.84,
+      "prompt_eval_count": 1233,
+      "eval_count": 24
+    },
+    {
+      "id": "atte_007",
+      "paper": "Attention_is_all_you_need",
+      "question": "How many GPUs were used to train the models?",
+      "answerable": true,
+      "expected_answer": "8",
+      "evidence_span": "We trained our models on one machine with 8 NVIDIA P100 GPUs.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0036",
+        "chunk_0030",
+        "chunk_0031",
+        "chunk_0035",
+        "chunk_0006"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"8 GPUs\",\n  \"sources\": [\"chunk_0030\", \"chunk_0031\"]\n}",
+      "parsed_answer": "8 GPUs",
+      "cited_chunk_ids": [
+        "chunk_0030",
+        "chunk_0031"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.5,
+        "valid_cited_ids": [
+          "chunk_0030",
+          "chunk_0031"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 2.5,
+      "prompt_eval_count": 1155,
+      "eval_count": 31
+    },
+    {
+      "id": "atte_008",
+      "paper": "Attention_is_all_you_need",
+      "question": "How many parameters does GPT-4 have?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0042",
+        "chunk_0041",
+        "chunk_0025",
+        "chunk_0035",
+        "chunk_0023"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"1024\",\n  \"sources\": [\"chunk_0041\"]\n}",
+      "parsed_answer": "1024",
+      "cited_chunk_ids": [
+        "chunk_0041"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 2.33,
+      "prompt_eval_count": 1237,
+      "eval_count": 25
+    },
+    {
+      "id": "atte_009",
+      "paper": "Attention_is_all_you_need",
+      "question": "How many layers does BERT have?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0027",
+        "chunk_0011",
+        "chunk_0026",
+        "chunk_0025",
+        "chunk_0010"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"6\",\n  \"sources\": [\"chunk_0026\", \"chunk_0010\"]\n}",
+      "parsed_answer": "6",
+      "cited_chunk_ids": [
+        "chunk_0026",
+        "chunk_0010"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 2.62,
+      "prompt_eval_count": 1033,
+      "eval_count": 30
+    },
+    {
+      "id": "atte_010",
+      "paper": "Attention_is_all_you_need",
+      "question": "What accuracy does the Transformer achieve on ImageNet image classification?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0033",
+        "chunk_0034",
+        "chunk_0036",
+        "chunk_0010",
+        "chunk_0031"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"28.4\",\n  \"sources\": [\"chunk_0034\"]\n}",
+      "parsed_answer": "28.4",
+      "cited_chunk_ids": [
+        "chunk_0034"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 2.24,
+      "prompt_eval_count": 1226,
+      "eval_count": 25
+    },
+    {
+      "id": "resn_001",
+      "paper": "1512.03385_ResNet",
+      "question": "In the ResNet paper, what is the maximum depth of the residual nets evaluated on the ImageNet dataset?",
+      "answerable": true,
+      "expected_answer": "152 layers",
+      "evidence_span": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers\u20148\u00d7 deeper than VGG nets [41] but still having lower complex- ity.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0009",
+        "chunk_0030",
+        "chunk_0000",
+        "chunk_0052",
+        "chunk_0010"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"152 layers\",\n  \"sources\": [\"chunk_0009\", \"chunk_0030\", \"chunk_0000\", \"chunk_0052\"]\n}",
+      "parsed_answer": "152 layers",
+      "cited_chunk_ids": [
+        "chunk_0009",
+        "chunk_0030",
+        "chunk_0000",
+        "chunk_0052"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.25,
+        "valid_cited_ids": [
+          "chunk_0009",
+          "chunk_0030",
+          "chunk_0000",
+          "chunk_0052"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 5.15,
+      "prompt_eval_count": 1152,
+      "eval_count": 49
+    },
+    {
+      "id": "resn_002",
+      "paper": "1512.03385_ResNet",
+      "question": "In the ResNet paper, what top-5 error percentage did the ensemble of residual nets achieve on the ImageNet test set?",
+      "answerable": true,
+      "expected_answer": "3.57%",
+      "evidence_span": " Our ensemble has 3.57% top-5 error on the ImageNet test set, and won the 1st place in the ILSVRC 2015 classification competition .",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0040",
+        "chunk_0047",
+        "chunk_0030",
+        "chunk_0088",
+        "chunk_0010"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": false,
+      "raw_model_output": "{\n  \"answer\": \"3.57\",\n  \"sources\": [\"chunk_0047\", \"chunk_0030\", \"chunk_0010\"]\n}",
+      "parsed_answer": "3.57",
+      "cited_chunk_ids": [
+        "chunk_0047",
+        "chunk_0030",
+        "chunk_0010"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.3333333333333333,
+        "valid_cited_ids": [
+          "chunk_0047",
+          "chunk_0030",
+          "chunk_0010"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 4.15,
+      "prompt_eval_count": 1273,
+      "eval_count": 41
+    },
+    {
+      "id": "resn_003",
+      "paper": "1512.03385_ResNet",
+      "question": "In the ResNet paper, what is the mathematical formulation of the residual mapping F(x)?",
+      "answerable": true,
+      "expected_answer": "F(x) := H(x) - x",
+      "evidence_span": "Formally, denoting the desired underlying mapping asH(x), we let the stacked nonlinear layers fit another mapping ofF(x) :=H(x)\u2212 x.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0007",
+        "chunk_0015",
+        "chunk_0018",
+        "chunk_0020",
+        "chunk_0014"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"F(x) := H(x) - x\",\n  \"sources\": [\"chunk_0007\", \"chunk_0015\", \"chunk_0018\", \"chunk_0020\"]\n}",
+      "parsed_answer": "F(x) := H(x) - x",
+      "cited_chunk_ids": [
+        "chunk_0007",
+        "chunk_0015",
+        "chunk_0018",
+        "chunk_0020"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.25,
+        "valid_cited_ids": [
+          "chunk_0007",
+          "chunk_0015",
+          "chunk_0018",
+          "chunk_0020"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 4.0,
+      "prompt_eval_count": 1090,
+      "eval_count": 54
+    },
+    {
+      "id": "resn_004",
+      "paper": "1512.03385_ResNet",
+      "question": "In the ResNet paper, what are the two simple design rules for the convolutional layers in the plain baseline network?",
+      "answerable": true,
+      "expected_answer": "(i) for the same output feature map size, the layers have the same number of filters; and (ii) if the feature map size is halved, the number of filters is doubled so as to preserve the time complexity per layer.",
+      "evidence_span": "design rules: (i) for the same output feature map size, the layers have the same number of fil- ters; and (ii) if the feature map size is halved, the num- ber of filters is doubled so as to preserve the time com- plexity per layer.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0021",
+        "chunk_0022",
+        "chunk_0048",
+        "chunk_0027",
+        "chunk_0044"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"For the same output feature map size, the layers have the same number of filters; and if the feature map size is halved, the number of filters is doubled so as to preserve the time complexity per layer.\",\n  \"sources\": [\"chunk_0021\", \"chunk_0022\"]\n}",
+      "parsed_answer": "For the same output feature map size, the layers have the same number of filters; and if the feature map size is halved, the number of filters is doubled so as to preserve the time complexity per layer.",
+      "cited_chunk_ids": [
+        "chunk_0021",
+        "chunk_0022"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.5,
+        "valid_cited_ids": [
+          "chunk_0021",
+          "chunk_0022"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 4.72,
+      "prompt_eval_count": 1147,
+      "eval_count": 71
+    },
+    {
+      "id": "resn_006",
+      "paper": "1512.03385_ResNet",
+      "question": "In the ResNet paper, what is the weight decay and momentum used in the SGD optimizer?",
+      "answerable": true,
+      "expected_answer": "weight decay of 0.0001 and a momentum of 0.9",
+      "evidence_span": "We use a weight decay of 0.0001 and a momentum of 0.9.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0029",
+        "chunk_0050",
+        "chunk_0028",
+        "chunk_0040",
+        "chunk_0051"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"The weight decay is 0.0001 and the momentum is 0.9.\",\n  \"sources\": [\"chunk_0029\", \"chunk_0050\", \"chunk_0028\", \"chunk_0040\", \"chunk_0051\"]\n}",
+      "parsed_answer": "The weight decay is 0.0001 and the momentum is 0.9.",
+      "cited_chunk_ids": [
+        "chunk_0029",
+        "chunk_0050",
+        "chunk_0028",
+        "chunk_0040",
+        "chunk_0051"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.2,
+        "valid_cited_ids": [
+          "chunk_0029",
+          "chunk_0050",
+          "chunk_0028",
+          "chunk_0040",
+          "chunk_0051"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 5.36,
+      "prompt_eval_count": 1365,
+      "eval_count": 72
+    },
+    {
+      "id": "resn_007",
+      "paper": "1512.03385_ResNet",
+      "question": "In the ResNet paper, what single-model top-5 validation error does the 152-layer ResNet achieve on ImageNet?",
+      "answerable": true,
+      "expected_answer": "4.49%",
+      "evidence_span": "Our 152-layer ResNet has a single-model top-5 validation error of 4.49%.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0047",
+        "chunk_0038",
+        "chunk_0039",
+        "chunk_0030",
+        "chunk_0040"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": false,
+      "raw_model_output": "{\n  \"answer\": \"3.57%\",\n  \"sources\": [\"chunk_0039\"]\n}",
+      "parsed_answer": "3.57%",
+      "cited_chunk_ids": [
+        "chunk_0039"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0039"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 2.15,
+      "prompt_eval_count": 1531,
+      "eval_count": 25
+    },
+    {
+      "id": "resn_010",
+      "paper": "1512.03385_ResNet",
+      "question": "What is the average CPU usage during ResNet training?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0040",
+        "chunk_0053",
+        "chunk_0073",
+        "chunk_0045",
+        "chunk_0074"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Not found in the retrieved excerpts.\",\n  \"sources\": []\n}",
+      "parsed_answer": "Not found in the retrieved excerpts.",
+      "cited_chunk_ids": [],
+      "status": "abstained",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 1.72,
+      "prompt_eval_count": 1230,
+      "eval_count": 20
+    },
+    {
+      "id": "cams_001",
+      "paper": "2010.00619_CAMELS",
+      "question": "In the CAMELS project paper, what is the total number of simulations in the suite?",
+      "answerable": true,
+      "expected_answer": "4,233",
+      "evidence_span": "CAMELS is a suite of 4,233 cosmological simulations of (25 h\u22121Mpc)3 volume each:",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0069",
+        "chunk_0092",
+        "chunk_0027",
+        "chunk_0049",
+        "chunk_0180"
+      ],
+      "gold_in_top5": false,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"4,233\",\n  \"sources\": [\"chunk_0027\"]\n}",
+      "parsed_answer": "4,233",
+      "cited_chunk_ids": [
+        "chunk_0027"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0027"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 1.96,
+      "prompt_eval_count": 1188,
+      "eval_count": 26
+    },
+    {
+      "id": "cams_002",
+      "paper": "2010.00619_CAMELS",
+      "question": "In the CAMELS project paper, what are the two galaxy formation codes used for the hydrodynamic simulations?",
+      "answerable": true,
+      "expected_answer": "AREPO and GIZMO",
+      "evidence_span": "2,184 state-of-the-art (magneto-)hydrodynamic simulations run with the AREPO and GIZMO codes",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0025",
+        "chunk_0031",
+        "chunk_0219",
+        "chunk_0200",
+        "chunk_0026"
+      ],
+      "gold_in_top5": false,
+      "answer_in_context": false,
+      "raw_model_output": "{\n  \"answer\": \"two different galaxy formation codes\",\n  \"sources\": [\"chunk_0025\", \"chunk_0031\", \"chunk_0219\", \"chunk_0200\", \"chunk_0026\"]\n}",
+      "parsed_answer": "two different galaxy formation codes",
+      "cited_chunk_ids": [
+        "chunk_0025",
+        "chunk_0031",
+        "chunk_0219",
+        "chunk_0200",
+        "chunk_0026"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0025",
+          "chunk_0031",
+          "chunk_0219",
+          "chunk_0200",
+          "chunk_0026"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 3.83,
+      "prompt_eval_count": 1162,
+      "eval_count": 58
+    },
+    {
+      "id": "cams_003",
+      "paper": "2010.00619_CAMELS",
+      "question": "In the CAMELS project paper, what is the comoving volume of each individual simulation box?",
+      "answerable": true,
+      "expected_answer": "(25 h\u22121Mpc)3",
+      "evidence_span": "CAMELS is a suite of 4,233 cosmological simulations of (25 h\u22121Mpc)3 volume each:",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0027",
+        "chunk_0201",
+        "chunk_0062",
+        "chunk_0069",
+        "chunk_0095"
+      ],
+      "gold_in_top5": false,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"The comoving volume of each individual simulation box is equal to (25 h\u22121Mpc)3.\",\n  \"sources\": [\"chunk_0027\", \"chunk_0201\"]\n}",
+      "parsed_answer": "The comoving volume of each individual simulation box is equal to (25 h\u22121Mpc)3.",
+      "cited_chunk_ids": [
+        "chunk_0027",
+        "chunk_0201"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0027",
+          "chunk_0201"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 3.62,
+      "prompt_eval_count": 1272,
+      "eval_count": 51
+    },
+    {
+      "id": "cams_004",
+      "paper": "2010.00619_CAMELS",
+      "question": "In the CAMELS project paper, what is the fixed value of the Hubble constant h in the simulations?",
+      "answerable": true,
+      "expected_answer": "0.6711",
+      "evidence_span": "h = 0.6711, ns = 0.9624,M\u03bd = 0.0 eV,w =\u22121, \u03a9K = 0.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0119",
+        "chunk_0030",
+        "chunk_0068",
+        "chunk_0202",
+        "chunk_0092"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"h = 0.6711\",\n  \"sources\": [\"chunk_0030\"]\n}",
+      "parsed_answer": "h = 0.6711",
+      "cited_chunk_ids": [
+        "chunk_0030"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 1.0,
+        "valid_cited_ids": [
+          "chunk_0030"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 2.45,
+      "prompt_eval_count": 1147,
+      "eval_count": 30
+    },
+    {
+      "id": "cams_005",
+      "paper": "2010.00619_CAMELS",
+      "question": "In the CAMELS project paper, what are the names of the two simulation suites providing subgrid physics models?",
+      "answerable": true,
+      "expected_answer": "IllustrisTNG and SIMBA",
+      "evidence_span": "CAMELS is a suite of 4,233 cosmological simulations of (25 h\u22121Mpc)3 volume each: 2,184 state-of-the-art (magneto-)hydrodynamic simulations run with the AREPO and GIZMO codes, employing the same baryonic subgrid physics as the IllustrisTNG and SIMBA simulations,",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0024",
+        "chunk_0015",
+        "chunk_0201",
+        "chunk_0014",
+        "chunk_0049"
+      ],
+      "gold_in_top5": false,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"IllustrisTNG and SIMBA\",\n  \"sources\": [\"chunk_0201\", \"chunk_0014\"]\n}",
+      "parsed_answer": "IllustrisTNG and SIMBA",
+      "cited_chunk_ids": [
+        "chunk_0201",
+        "chunk_0014"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0201",
+          "chunk_0014"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 2.69,
+      "prompt_eval_count": 1222,
+      "eval_count": 36
+    },
+    {
+      "id": "cams_006",
+      "paper": "2010.00619_CAMELS",
+      "question": "In the CAMELS project paper, what is the initial mass of each gas resolution element in the hydrodynamic simulations?",
+      "answerable": true,
+      "expected_answer": "1.27 \u00d7 107 h\u22121M\u2299",
+      "evidence_span": "256 3 gas resolution ele- ments with an initial mass of 1.27\u00d7 107 h\u22121M\u2299",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0027",
+        "chunk_0043",
+        "chunk_0085",
+        "chunk_0217",
+        "chunk_0202"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"1.27\u00d7 107 h\u22121M\u2299\",\n  \"sources\": [\"chunk_0027\", \"chunk_0043\"]\n}",
+      "parsed_answer": "1.27\u00d7 107 h\u22121M\u2299",
+      "cited_chunk_ids": [
+        "chunk_0027",
+        "chunk_0043"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.5,
+        "valid_cited_ids": [
+          "chunk_0027",
+          "chunk_0043"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 3.05,
+      "prompt_eval_count": 1228,
+      "eval_count": 43
+    },
+    {
+      "id": "cams_007",
+      "paper": "2010.00619_CAMELS",
+      "question": "In the CAMELS project paper, what are the four astrophysical parameters used to control stellar and AGN feedback?",
+      "answerable": true,
+      "expected_answer": "ASN1, ASN2, AAGN1 and AAGN2",
+      "evidence_span": "We refer to these parameters generically as ASN1, ASN2, AAGN1 and AAGN2, which we introduce 15 These codes are run on-the-fly for the IllustrisTNG suite and during post-processing for the SIMBA suite.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0031",
+        "chunk_0202",
+        "chunk_0071",
+        "chunk_0052",
+        "chunk_0066"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"ASN1, ASN2, AAGN1, AAGN2\",\n  \"sources\": [\"chunk_0071\", \"chunk_0052\", \"chunk_0066\"]\n}",
+      "parsed_answer": "ASN1, ASN2, AAGN1, AAGN2",
+      "cited_chunk_ids": [
+        "chunk_0071",
+        "chunk_0052",
+        "chunk_0066"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0071",
+          "chunk_0052",
+          "chunk_0066"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 3.5,
+      "prompt_eval_count": 1150,
+      "eval_count": 52
+    },
+    {
+      "id": "cams_009",
+      "paper": "2010.00619_CAMELS",
+      "question": "How many researchers are listed as members of the IllustrisTNG core team?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0010",
+        "chunk_0112",
+        "chunk_0074",
+        "chunk_0221",
+        "chunk_0071"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"4\",\n  \"sources\": [\"chunk_0010\", \"chunk_0112\", \"chunk_0074\", \"chunk_0221\"]\n}",
+      "parsed_answer": "4",
+      "cited_chunk_ids": [
+        "chunk_0010",
+        "chunk_0112",
+        "chunk_0074",
+        "chunk_0221"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 3.46,
+      "prompt_eval_count": 1190,
+      "eval_count": 46
+    },
+    {
+      "id": "rags_001",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "In the RAG survey paper, what are the three primary technical perspectives covered in the review of RA-LLMs?",
+      "answerable": true,
+      "expected_answer": "architectures, training strategies, and applications",
+      "evidence_span": "In this survey, we comprehensively review existing research studies in RA-LLMs, covering three pri- mary technical perspectives: architectures, training strategies, and applications.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0013",
+        "chunk_0103",
+        "chunk_0112",
+        "chunk_0002",
+        "chunk_0106"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"architectures, training strategies, and applications\",\n  \"sources\": [\"chunk_0013\", \"chunk_0112\"]\n}",
+      "parsed_answer": "architectures, training strategies, and applications",
+      "cited_chunk_ids": [
+        "chunk_0013",
+        "chunk_0112"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0013",
+          "chunk_0112"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 3.0,
+      "prompt_eval_count": 1235,
+      "eval_count": 38
+    },
+    {
+      "id": "rags_002",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "In the RAG survey paper, what is the core aim of Retrieval-Augmented Generation (RAG) in the field of generative AI?",
+      "answerable": true,
+      "expected_answer": "to enhance the quality of the generated text content with retrieved information",
+      "evidence_span": "Notably, the integration of retrieval mod- els with language models has given rise to Retrieval-Augmented Generation (RAG) [ 74], which has emerged as one of the most representative techniques in the field of generative AI, aiming to enhance the quality of the generated text content with retrieved information [6, 74, 77].",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0005",
+        "chunk_0004",
+        "chunk_0001",
+        "chunk_0000",
+        "chunk_0111"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"To enhance the quality of the generated text content with retrieved information\",\n  \"sources\": [\"chunk_0005\", \"chunk_0004\", \"chunk_0001\"]\n}",
+      "parsed_answer": "To enhance the quality of the generated text content with retrieved information",
+      "cited_chunk_ids": [
+        "chunk_0005",
+        "chunk_0004",
+        "chunk_0001"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.6666666666666666,
+        "valid_cited_ids": [
+          "chunk_0005",
+          "chunk_0004",
+          "chunk_0001"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 3.52,
+      "prompt_eval_count": 1169,
+      "eval_count": 49
+    },
+    {
+      "id": "rags_003",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "In the RAG survey paper, what are the three major processes that the RAG framework consists of in the era of LLMs?",
+      "answerable": true,
+      "expected_answer": "retrieval, generation, and augmentation",
+      "evidence_span": "The RAG framework in the era of LLMs consists of several major processes: retrieval, generation, and augmentation, as well as the mechanism to determine whether the retrieval is needed.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0024",
+        "chunk_0062",
+        "chunk_0023",
+        "chunk_0025",
+        "chunk_0028"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"Retrieval, Generation, and Augmentation\",\n  \"sources\": [\"chunk_0024\", \"chunk_0062\", \"chunk_0023\", \"chunk_0025\", \"chunk_0028\"]\n}",
+      "parsed_answer": "Retrieval, Generation, and Augmentation",
+      "cited_chunk_ids": [
+        "chunk_0024",
+        "chunk_0062",
+        "chunk_0023",
+        "chunk_0025",
+        "chunk_0028"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.2,
+        "valid_cited_ids": [
+          "chunk_0024",
+          "chunk_0062",
+          "chunk_0023",
+          "chunk_0025",
+          "chunk_0028"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 4.01,
+      "prompt_eval_count": 1122,
+      "eval_count": 62
+    },
+    {
+      "id": "rags_004",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "In the RAG survey paper, what are the three main components of the basic RA-LLMs framework illustrated for a specific QA task?",
+      "answerable": true,
+      "expected_answer": "retrieval, augmentation, and generation",
+      "evidence_span": "Figure 3: Illustration of the basic Retrieval-Augmented Large Language Models (RA-LLMs) framework for a specific QA task, which consists of three main components: retrieval, augmentation, and generation.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0103",
+        "chunk_0053",
+        "chunk_0094",
+        "chunk_0095",
+        "chunk_0013"
+      ],
+      "gold_in_top5": false,
+      "answer_in_context": false,
+      "raw_model_output": "{\n  \"answer\": \"QA systems, ChatBots, and fact verification\",\n  \"sources\": [\"chunk_0094\", \"chunk_0095\"]\n}",
+      "parsed_answer": "QA systems, ChatBots, and fact verification",
+      "cited_chunk_ids": [
+        "chunk_0094",
+        "chunk_0095"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": false,
+        "citation_precision": 0.0,
+        "valid_cited_ids": [
+          "chunk_0094",
+          "chunk_0095"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 2.72,
+      "prompt_eval_count": 1264,
+      "eval_count": 39
+    },
+    {
+      "id": "rags_005",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "In the RAG survey paper, what does the term \"retrieval granularity\" denote?",
+      "answerable": true,
+      "expected_answer": "the retrieval unit in which the corpus is indexed",
+      "evidence_span": "Retrieval granularity denotes the re- trieval unit in which the corpus is indexed, e.g., document, passage, token, or other levels like entity.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0032",
+        "chunk_0025",
+        "chunk_0027",
+        "chunk_0037",
+        "chunk_0071"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"Retrieval granularity denotes the retrieval unit in which the corpus is indexed, e.g., document, passage, token, or other levels like entity.\",\n  \"sources\": [\"chunk_0032\", \"chunk_0025\", \"chunk_0027\", \"chunk_0037\", \"chunk_0071\"]\n}",
+      "parsed_answer": "Retrieval granularity denotes the retrieval unit in which the corpus is indexed, e.g., document, passage, token, or other levels like entity.",
+      "cited_chunk_ids": [
+        "chunk_0032",
+        "chunk_0025",
+        "chunk_0027",
+        "chunk_0037",
+        "chunk_0071"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.2,
+        "valid_cited_ids": [
+          "chunk_0032",
+          "chunk_0025",
+          "chunk_0027",
+          "chunk_0037",
+          "chunk_0071"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 5.56,
+      "prompt_eval_count": 1099,
+      "eval_count": 82
+    },
+    {
+      "id": "rags_006",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "In the RAG survey paper, what are the three common settings for pre-defined retrieval frequency?",
+      "answerable": true,
+      "expected_answer": "one-time, every-n-token, and every-token",
+      "evidence_span": "When the necessity of retrieval is not considered, retrieval frequency is often pre-defined and fixed, which have three common settings: one-time, every-n-token, and every-token.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0072",
+        "chunk_0071",
+        "chunk_0074",
+        "chunk_0073",
+        "chunk_0034"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": true,
+      "raw_model_output": "{\n  \"answer\": \"one-time, every-n-token, and every-token\",\n  \"sources\": [\"chunk_0072\", \"chunk_0071\", \"chunk_0074\", \"chunk_0034\"]\n}",
+      "parsed_answer": "one-time, every-n-token, and every-token",
+      "cited_chunk_ids": [
+        "chunk_0072",
+        "chunk_0071",
+        "chunk_0074",
+        "chunk_0034"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": true,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.25,
+        "valid_cited_ids": [
+          "chunk_0072",
+          "chunk_0071",
+          "chunk_0074",
+          "chunk_0034"
+        ],
+        "cited_chunk_contains_answer": true
+      },
+      "latency_seconds": 3.66,
+      "prompt_eval_count": 1072,
+      "eval_count": 55
+    },
+    {
+      "id": "rags_007",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "In the RAG survey paper, what are the three classes of training-based approaches for RAG methods?",
+      "answerable": true,
+      "expected_answer": "1) Independent Training, 2) Sequential Training, and 3) Joint Training",
+      "evidence_span": "According to the training strategies, we categorize these training- based approaches into three classes: 1) Independent Training approaches independently train each component in the RAG proce- dure, 2) Sequential Training methods train one module first and freeze the well-trained component to guide the tuning process of the other part, and 3) Joint Training approaches train retriever and generator simultaneously.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0074",
+        "chunk_0075",
+        "chunk_0091",
+        "chunk_0027",
+        "chunk_0028"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": false,
+      "raw_model_output": "{\n  \"answer\": \"Independent Training approaches, Sequential Training methods, Joint Training methods\",\n  \"sources\": [\"chunk_0075\", \"chunk_0091\", \"chunk_0028\"]\n}",
+      "parsed_answer": "Independent Training approaches, Sequential Training methods, Joint Training methods",
+      "cited_chunk_ids": [
+        "chunk_0075",
+        "chunk_0091",
+        "chunk_0028"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 0.3333333333333333,
+        "valid_cited_ids": [
+          "chunk_0075",
+          "chunk_0091",
+          "chunk_0028"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 3.31,
+      "prompt_eval_count": 1109,
+      "eval_count": 48
+    },
+    {
+      "id": "rags_008",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "Which specific hardware was used to conduct all experiments mentioned in the RAG survey?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0013",
+        "chunk_0071",
+        "chunk_0109",
+        "chunk_0091",
+        "chunk_0010"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Wikipedia\",\n  \"sources\": [\"chunk_0071\", \"chunk_0091\"]\n}",
+      "parsed_answer": "Wikipedia",
+      "cited_chunk_ids": [
+        "chunk_0071",
+        "chunk_0091"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 2.17,
+      "prompt_eval_count": 1151,
+      "eval_count": 31
+    },
+    {
+      "id": "rags_009",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "What is the exact percentage of energy savings achieved by using RAG instead of full fine-tuning?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0030",
+        "chunk_0032",
+        "chunk_0071",
+        "chunk_0062",
+        "chunk_0076"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Not found in the retrieved excerpts.\",\n  \"sources\": []\n}",
+      "parsed_answer": "Not found in the retrieved excerpts.",
+      "cited_chunk_ids": [],
+      "status": "abstained",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 1.51,
+      "prompt_eval_count": 1119,
+      "eval_count": 20
+    },
+    {
+      "id": "rags_010",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "How many RAG-related patents were filed by Google in 2023?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0013",
+        "chunk_0030",
+        "chunk_0054",
+        "chunk_0016",
+        "chunk_0029"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Not found in the retrieved excerpts.\",\n  \"sources\": []\n}",
+      "parsed_answer": "Not found in the retrieved excerpts.",
+      "cited_chunk_ids": [],
+      "status": "abstained",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 1.67,
+      "prompt_eval_count": 1386,
+      "eval_count": 20
+    },
+    {
+      "id": "cams_011",
+      "paper": "2010.00619_CAMELS",
+      "question": "In the CAMELS project paper, what is the average CPU time required to run one hydrodynamic simulation?",
+      "answerable": true,
+      "expected_answer": "about 6,000 CPU hours",
+      "evidence_span": "Running one of the CAMELS (magneto-)hydrodynamic simulations requires an average of ~ 6, 000 CPU hours.",
+      "retriever": "hybrid",
+      "retrieved_chunk_ids": [
+        "chunk_0213",
+        "chunk_0202",
+        "chunk_0067",
+        "chunk_0027",
+        "chunk_0201"
+      ],
+      "gold_in_top5": true,
+      "answer_in_context": false,
+      "raw_model_output": "{\n  \"answer\": \"6,000 CPU hours\",\n  \"sources\": [\"chunk_0213\"]\n}",
+      "parsed_answer": "6,000 CPU hours",
+      "cited_chunk_ids": [
+        "chunk_0213"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": false,
+      "citation_info": {
+        "at_least_one_gold": true,
+        "citation_precision": 1.0,
+        "valid_cited_ids": [
+          "chunk_0213"
+        ],
+        "cited_chunk_contains_answer": false
+      },
+      "latency_seconds": 1.92,
+      "prompt_eval_count": 1250,
+      "eval_count": 28
+    }
+  ]
+}

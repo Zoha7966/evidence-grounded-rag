@@ -1,0 +1,99 @@
+"""Model call and scoring logic for generation evaluation."""
+from __future__ import annotations
+import json
+import re
+import unicodedata
+from typing import TypedDict, Any, Protocol
+
+class ModelOutput(TypedDict):
+    answer: str
+    sources: list[str]
+    raw: str
+    status: str  # "answered", "abstained", "invalid_output", "error"
+
+class ModelInterface(Protocol):
+    def call(self, prompt: str) -> dict[str, Any]: ...
+
+def norm(s: str) -> str:
+    s = unicodedata.normalize("NFKC", s).lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+def is_abstained(answer: str) -> bool:
+    """Detect if the model abstained."""
+    text = answer.lower()
+    patterns = [
+        r"not found in the retrieved excerpts",
+        r"do not contain",
+        r"not enough information",
+        r"cannot be answered",
+        r"no evidence",
+    ]
+    if any(re.search(p, text) for p in patterns):
+        return True
+    return False
+
+def check_answer_correct(expected: str | None, predicted: str) -> bool | None:
+    """Proxy for correctness. Returns None for unanswerable questions."""
+    if expected is None:
+        return None
+
+    n_expected = norm(expected)
+    if not n_expected:
+        return None
+
+    if len(n_expected) < 5:
+        # Strict word boundary match for short answers / numbers (e.g., 0.1, 8, 4000, 4233)
+        pattern = r"\b" + re.escape(expected) + r"\b"
+        if re.search(pattern, predicted, re.IGNORECASE):
+            return True
+        # Check token split match in predicted
+        pred_tokens = re.findall(r"[a-z0-9\.]+", predicted.lower())
+        if n_expected in pred_tokens:
+            return True
+        return False
+
+    # Normalized containment for longer expected answers
+    return n_expected in norm(predicted)
+
+def check_text_contains_answer(expected: str | None, text: str) -> bool | None:
+    """Check if a text chunk contains the expected answer."""
+    return check_answer_correct(expected, text)
+
+def validate_citations(
+    cited_ids: list[str],
+    retrieved_ids: list[str],
+    gold_ids: set[int] | None,
+    expected_answer: str | None = None,
+    retrieved_texts_map: dict[str, str] | None = None
+) -> dict[str, Any]:
+    """Check citation correctness. For unanswerable questions, metrics are None."""
+    if gold_ids is None or expected_answer is None:
+        return {
+            "at_least_one_gold": None,
+            "citation_precision": None,
+            "valid_cited_ids": [],
+            "cited_chunk_contains_answer": None
+        }
+
+    # Convert gold ids to strings for comparison (e.g. 31 -> chunk_0031)
+    gold_ids_str = {f"chunk_{i:04d}" for i in gold_ids}
+
+    valid_citations = [c for c in cited_ids if c in retrieved_ids]
+    citation_at_least_one_gold = any(c in gold_ids_str for c in valid_citations)
+    citation_precision = len([c for c in valid_citations if c in gold_ids_str]) / len(cited_ids) if cited_ids else 0.0
+
+    # Lenient citation metric: does any cited chunk's text contain the expected answer?
+    cited_chunk_contains_ans = False
+    if retrieved_texts_map:
+        for c in valid_citations:
+            chunk_text = retrieved_texts_map.get(c, "")
+            if check_text_contains_answer(expected_answer, chunk_text):
+                cited_chunk_contains_ans = True
+                break
+
+    return {
+        "at_least_one_gold": citation_at_least_one_gold,
+        "citation_precision": citation_precision,
+        "valid_cited_ids": valid_citations,
+        "cited_chunk_contains_answer": cited_chunk_contains_ans
+    }

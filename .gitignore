@@ -15,3 +15,5 @@ results/*.tmp
 data/processed/
 
 *.log
+
+memory/
