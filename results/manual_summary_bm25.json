@@ -1,0 +1,96 @@
+{
+  "ans_manual_correct": {
+    "y": 23,
+    "partial": 1,
+    "n": 4
+  },
+  "supported": {
+    "y": 24,
+    "n": 3
+  },
+  "unans_correct": {
+    "y": 4,
+    "n": 4
+  },
+  "proxy_vs_manual": {
+    "(True, 'y')": [
+      "atte_001",
+      "atte_002",
+      "atte_003",
+      "atte_004",
+      "atte_005",
+      "atte_007",
+      "resn_001",
+      "resn_003",
+      "cams_001",
+      "cams_003",
+      "cams_005",
+      "cams_006",
+      "rags_001",
+      "rags_002",
+      "rags_003",
+      "rags_004",
+      "rags_006"
+    ],
+    "(True, 'partial')": [],
+    "(True, 'n')": [],
+    "(False, 'y')": [
+      "atte_006",
+      "resn_004",
+      "resn_006",
+      "resn_007",
+      "cams_007",
+      "cams_011"
+    ],
+    "(False, 'partial')": [
+      "rags_005"
+    ],
+    "(False, 'n')": [
+      "resn_002",
+      "cams_002",
+      "cams_004",
+      "rags_007"
+    ]
+  },
+  "gold_vs_manual": {
+    "(True, 'y')": [
+      "atte_001",
+      "atte_002",
+      "atte_003",
+      "atte_004",
+      "atte_005",
+      "atte_006",
+      "atte_007",
+      "resn_001",
+      "resn_003",
+      "resn_004",
+      "resn_006",
+      "resn_007",
+      "cams_006",
+      "cams_007",
+      "rags_001",
+      "rags_002",
+      "rags_003",
+      "rags_004",
+      "rags_006",
+      "cams_011"
+    ],
+    "(True, 'partial')": [
+      "rags_005"
+    ],
+    "(True, 'n')": [
+      "resn_002",
+      "rags_007"
+    ],
+    "(False, 'y')": [
+      "cams_001",
+      "cams_003",
+      "cams_005"
+    ],
+    "(False, 'partial')": [],
+    "(False, 'n')": [
+      "cams_002",
+      "cams_004"
+    ]
+  }
+}

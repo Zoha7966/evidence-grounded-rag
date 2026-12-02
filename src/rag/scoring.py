@@ -32,6 +32,8 @@ def is_abstained(answer: str) -> bool:
         return True
     return False
 
+SHORT_ANSWER_MAX_CHARS = 5
+
 def check_answer_correct(expected: str | None, predicted: str) -> bool | None:
     """Proxy for correctness. Returns None for unanswerable questions."""
     if expected is None:
@@ -41,14 +43,16 @@ def check_answer_correct(expected: str | None, predicted: str) -> bool | None:
     if not n_expected:
         return None
 
-    if len(n_expected) < 5:
-        # Strict word boundary match for short answers / numbers (e.g., 0.1, 8, 4000, 4233)
-        pattern = r"\b" + re.escape(expected) + r"\b"
+    if len(n_expected) <= SHORT_ANSWER_MAX_CHARS:
+        # Strict word boundary match for short answers / numbers
+        # Boundary: not preceded/followed by letters, digits, or decimal/thousands separators
+        pattern = r"(?<![A-Za-z0-9])(?<![0-9][.,])" + re.escape(expected) + r"(?![A-Za-z0-9])(?![.,][0-9])"
         if re.search(pattern, predicted, re.IGNORECASE):
             return True
         # Check token split match in predicted
-        pred_tokens = re.findall(r"[a-z0-9\.]+", predicted.lower())
-        if n_expected in pred_tokens:
+        # Ensure token extraction respects decimal and thousands separators
+        pred_tokens = re.findall(r"[0-9]+(?:[.,][0-9]+)*|[a-z]+", predicted.lower())
+        if n_expected in [norm(t) for t in pred_tokens]:
             return True
         return False
 
