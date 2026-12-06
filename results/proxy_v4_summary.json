@@ -1,0 +1,22 @@
+[
+  {
+    "file": "gen_bm25_rescored_v3.json",
+    "stored_key": "is_correct_proxy_v3",
+    "n_answerable": 28,
+    "correct_stored": 18,
+    "correct_v4": 18,
+    "n_unanswerable": 8,
+    "abstained_unanswerable": 4,
+    "changed": []
+  },
+  {
+    "file": "gen_hybrid_rescored_v3.json",
+    "stored_key": "is_correct_proxy_v3",
+    "n_answerable": 28,
+    "correct_stored": 19,
+    "correct_v4": 19,
+    "n_unanswerable": 8,
+    "abstained_unanswerable": 3,
+    "changed": []
+  }
+]
