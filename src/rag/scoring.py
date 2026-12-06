@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from decimal import Decimal, InvalidOperation
 from typing import TypedDict, Any, Protocol
 
 class ModelOutput(TypedDict):
@@ -13,6 +14,21 @@ class ModelOutput(TypedDict):
 
 class ModelInterface(Protocol):
     def call(self, prompt: str) -> dict[str, Any]: ...
+
+def _parse_numeric(s: str) -> Decimal | None:
+    """Parse a purely numeric string (with optional sign, thousands commas, decimal part, trailing %) into Decimal."""
+    s_clean = s.strip()
+    if not s_clean:
+        return None
+    if s_clean.endswith("%"):
+        s_clean = s_clean[:-1].strip()
+    # Check purely numeric pattern: optional sign, digits with optional thousands commas (comma followed by exactly 3 digits), optional decimal part
+    if not re.match(r"^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$", s_clean):
+        return None
+    try:
+        return Decimal(s_clean.replace(",", ""))
+    except InvalidOperation:
+        return None
 
 def norm(s: str) -> str:
     s = unicodedata.normalize("NFKC", s).lower()
@@ -32,12 +48,25 @@ def is_abstained(answer: str) -> bool:
         return True
     return False
 
-SHORT_ANSWER_MAX_CHARS = 5
+SHORT_ANSWER_MAX_CHARS = 4  # corresponds to original < 5
 
 def check_answer_correct(expected: str | None, predicted: str) -> bool | None:
     """Proxy for correctness. Returns None for unanswerable questions."""
     if expected is None:
         return None
+
+    expected_dec = _parse_numeric(expected)
+    if expected_dec is not None:
+        # Extract numeric tokens from predicted keeping numbers like 1.8, 42.33, 4,233 as one token
+        pred_tokens = re.findall(r"(?<![A-Za-z0-9.,])[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?", predicted)
+        for pt in pred_tokens:
+            pt_clean = pt.replace(",", "")
+            try:
+                if Decimal(pt_clean) == expected_dec:
+                    return True
+            except InvalidOperation:
+                continue
+        return False
 
     n_expected = norm(expected)
     if not n_expected:
