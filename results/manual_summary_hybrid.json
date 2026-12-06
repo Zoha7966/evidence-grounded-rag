@@ -1,0 +1,31 @@
+{
+  "n_answerable": 28,
+  "n_unanswerable": 8,
+  "counts": {
+    "answerable": {
+      "y": 25,
+      "partial": 0,
+      "n": 3
+    },
+    "unanswerable": {
+      "y": 3,
+      "n": 5
+    }
+  },
+  "graded_fresh_for_hybrid": [
+    "atte_001",
+    "atte_008",
+    "cams_002",
+    "cams_003",
+    "cams_004",
+    "cams_009",
+    "rags_004",
+    "rags_005",
+    "rags_007",
+    "rags_008",
+    "resn_002",
+    "resn_006",
+    "resn_007"
+  ],
+  "inherited_from_bm25": 23
+}
