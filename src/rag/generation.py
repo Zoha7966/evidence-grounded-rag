@@ -42,6 +42,27 @@ QUESTION:
 RETRIEVED EXCERPTS:
 {context}"""
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--retriever", choices=["bm25", "hybrid"], default="bm25")
+    parser.add_argument("--questions", default="data/eval/questions.jsonl")
+    parser.add_argument("--out-name", default=None)
+    parser.add_argument("--force", action="store_true", default=False)
+    return parser.parse_args(argv)
+
+def resolve_paths(args: argparse.Namespace, out_dir: Path | str = Path("results")) -> tuple[Path, Path]:
+    questions_path = Path(args.questions)
+    name = args.out_name or f"gen_{args.retriever}"
+    out_path = Path(out_dir) / f"{name}.json"
+    return questions_path, out_path
+
+def check_overwrite(out_path: Path, force: bool) -> None:
+    if out_path.exists() and not force:
+        raise FileExistsError(f"Output file {out_path} already exists. Use --force to overwrite.")
+
+def load_questions(path: str | Path) -> list[dict]:
+    return [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+
 def call_ollama(prompt: str) -> dict:
     payload = {
         "model": OLLAMA_MODEL,
@@ -92,11 +113,23 @@ def call_ollama(prompt: str) -> dict:
             "eval_count": 0
         }
 
-def run_evaluation(retriever_type: str = "bm25", name_override: str = None) -> None:
+def run_evaluation(
+    retriever_type: str = "bm25",
+    name_override: str | None = None,
+    questions_path: str | Path = Path("data/eval/questions.jsonl"),
+    force: bool = False,
+    out_dir: str | Path = Path("results")
+) -> None:
+    out_dir_path = Path(out_dir)
     name = name_override or f"gen_{retriever_type}"
+    out_path = out_dir_path / f"{name}.json"
+
+    # Check overwrite BEFORE any retrieval or Ollama calls
+    check_overwrite(out_path, force)
+
     print(f"Starting Generation Evaluation for: {name} (retriever: {retriever_type})")
 
-    questions = [json.loads(l) for l in Path("data/eval/questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    questions = load_questions(questions_path)
 
     # Build index once per paper
     by_paper = {}
@@ -222,8 +255,7 @@ def run_evaluation(retriever_type: str = "bm25", name_override: str = None) -> N
         print(f"[{i}/{len(questions)}] Question {q['id']} ({q['paper']}) -> Status: {status}")
 
     # Save detailed JSON
-    out_dir = Path("results")
-    out_dir.mkdir(exist_ok=True)
+    out_dir_path.mkdir(exist_ok=True, parents=True)
 
     config_data = {
         "model": OLLAMA_MODEL,
@@ -242,7 +274,7 @@ def run_evaluation(retriever_type: str = "bm25", name_override: str = None) -> N
         "per_question": results
     }
 
-    (out_dir / f"{name}.json").write_text(json.dumps(full_output, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(full_output, indent=2), encoding="utf-8")
 
     # Generate Summary File
     ans_q = [r for r in results if r["answerable"]]
@@ -293,24 +325,27 @@ def run_evaluation(retriever_type: str = "bm25", name_override: str = None) -> N
         }
     }
 
-    (out_dir / f"{name}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (out_dir_path / f"{name}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     # Stratified Manual Grading CSV (~12 answerable + all 8 unanswerable = 20)
     random.seed(SEED)
     sampled_ans = random.sample(ans_q, min(12, len(ans_q)))
     sampled = sampled_ans + unans_q
 
-    csv_path = out_dir / f"{name}_manual_grading.csv"
+    csv_path = out_dir_path / f"{name}_manual_grading.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "paper", "question", "answerable", "expected_answer", "parsed_answer", "status", "manual_correct", "manual_supported", "notes"])
         for r in sampled:
             writer.writerow([r["id"], r["paper"], r["question"], r["answerable"], r["expected_answer"], r["parsed_answer"], r["status"], "", "", ""])
 
-    print(f"Finished evaluation! Saved to results/{name}.json, results/{name}_summary.json, and results/{name}_manual_grading.csv")
+    print(f"Finished evaluation! Saved to {out_path}, {out_dir_path / f'{name}_summary.json'}, and {csv_path}")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--retriever", choices=["bm25", "hybrid"], default="bm25")
-    args = parser.parse_args()
-    run_evaluation(args.retriever)
+    args = parse_args()
+    run_evaluation(
+        retriever_type=args.retriever,
+        name_override=args.out_name,
+        questions_path=args.questions,
+        force=args.force
+    )
