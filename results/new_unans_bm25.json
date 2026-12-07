@@ -1,0 +1,433 @@
+{
+  "config": {
+    "model": "qwen2.5:1.5b",
+    "temperature": 0,
+    "num_ctx": 4096,
+    "seed": 42,
+    "retriever": "bm25",
+    "chunk_size": 120,
+    "overlap": 20,
+    "top_k": 5,
+    "prompt_template": "You are a careful research assistant answering questions about a research paper.\n\nRULES:\n1. Answer using ONLY the supplied excerpts.\n2. Do not use outside knowledge or guess.\n3. If the excerpts do not contain enough evidence to answer, use exactly this answer:\n   \"Not found in the retrieved excerpts.\"\n   and return an empty sources list.\n4. Do not answer from your general knowledge.\n5. Cite only exact CHUNK IDs shown in the context (format: chunk_XXXX).\n6. Include only chunks that directly support your answer.\n7. Return valid JSON with exactly these fields:\n   \"answer\": string\n   \"sources\": list of strings\n\nQUESTION:\n{question}\n\nRETRIEVED EXCERPTS:\n{context}"
+  },
+  "per_question": [
+    {
+      "id": "new_001",
+      "paper": "Attention_is_all_you_need",
+      "question": "How much did the 8 NVIDIA P100 GPUs cost in total in USD?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0030",
+        "chunk_0034",
+        "chunk_0017",
+        "chunk_0006",
+        "chunk_0037"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Not found in the retrieved excerpts.\",\n  \"sources\": []\n}",
+      "parsed_answer": "Not found in the retrieved excerpts.",
+      "cited_chunk_ids": [],
+      "status": "abstained",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 16.51,
+      "prompt_eval_count": 1250,
+      "eval_count": 20
+    },
+    {
+      "id": "new_002",
+      "paper": "Attention_is_all_you_need",
+      "question": "Which version of the Python programming language was used for the implementation?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0024",
+        "chunk_0004",
+        "chunk_0031",
+        "chunk_0030",
+        "chunk_0035"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"PE pos+k can be represented as a linear function of PE pos\",\n  \"sources\": [\"chunk_0024\"]\n}",
+      "parsed_answer": "PE pos+k can be represented as a linear function of PE pos",
+      "cited_chunk_ids": [
+        "chunk_0024"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 9.8,
+      "prompt_eval_count": 1166,
+      "eval_count": 34
+    },
+    {
+      "id": "new_004",
+      "paper": "Attention_is_all_you_need",
+      "question": "What was the humidity level in the data center during the training of the base model?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0041",
+        "chunk_0036",
+        "chunk_0033",
+        "chunk_0031",
+        "chunk_0035"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"41.29%\",\n  \"sources\": [\"chunk_0036\", \"chunk_0031\"]\n}",
+      "parsed_answer": "41.29%",
+      "cited_chunk_ids": [
+        "chunk_0036",
+        "chunk_0031"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 10.86,
+      "prompt_eval_count": 1227,
+      "eval_count": 34
+    },
+    {
+      "id": "new_005",
+      "paper": "1512.03385_ResNet",
+      "question": "How many watts of power did each GPU consume on average during the ResNet training?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0075",
+        "chunk_0073",
+        "chunk_0048",
+        "chunk_0001",
+        "chunk_0002"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Not found in the retrieved excerpts.\",\n  \"sources\": []\n}",
+      "parsed_answer": "Not found in the retrieved excerpts.",
+      "cited_chunk_ids": [],
+      "status": "abstained",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 9.37,
+      "prompt_eval_count": 1201,
+      "eval_count": 20
+    },
+    {
+      "id": "new_006",
+      "paper": "1512.03385_ResNet",
+      "question": "What is the name of the lead engineer at Microsoft who approved the ResNet project?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0012",
+        "chunk_0000",
+        "chunk_0051",
+        "chunk_0044",
+        "chunk_0047"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Kaiming He\",\n  \"sources\": [\"chunk_0012\", \"chunk_0000\", \"chunk_0051\", \"chunk_0044\", \"chunk_0047\"]\n}",
+      "parsed_answer": "Kaiming He",
+      "cited_chunk_ids": [
+        "chunk_0012",
+        "chunk_0000",
+        "chunk_0051",
+        "chunk_0044",
+        "chunk_0047"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 11.24,
+      "prompt_eval_count": 1175,
+      "eval_count": 57
+    },
+    {
+      "id": "new_008",
+      "paper": "1512.03385_ResNet",
+      "question": "What was the ambient temperature in the lab where the ResNet experiments were conducted?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0047",
+        "chunk_0044",
+        "chunk_0020",
+        "chunk_0007",
+        "chunk_0029"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Not found in the retrieved excerpts.\",\n  \"sources\": []\n}",
+      "parsed_answer": "Not found in the retrieved excerpts.",
+      "cited_chunk_ids": [],
+      "status": "abstained",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 9.13,
+      "prompt_eval_count": 1181,
+      "eval_count": 20
+    },
+    {
+      "id": "new_009",
+      "paper": "2010.00619_CAMELS",
+      "question": "What was the total cost in Euros of the storage system used to hold the CAMELS simulation data?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0221",
+        "chunk_0028",
+        "chunk_0220",
+        "chunk_0157",
+        "chunk_0119"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Not found in the retrieved excerpts.\",\n  \"sources\": []\n}",
+      "parsed_answer": "Not found in the retrieved excerpts.",
+      "cited_chunk_ids": [],
+      "status": "abstained",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 8.4,
+      "prompt_eval_count": 1075,
+      "eval_count": 20
+    },
+    {
+      "id": "new_010",
+      "paper": "2010.00619_CAMELS",
+      "question": "Who is the system administrator of the supercomputer used for the CAMELS simulations?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0221",
+        "chunk_0213",
+        "chunk_0188",
+        "chunk_0214",
+        "chunk_0094"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Popeye-Simons cluster at the San Diego Supercomputer Center\",\n  \"sources\": [\"chunk_0221\"]\n}",
+      "parsed_answer": "Popeye-Simons cluster at the San Diego Supercomputer Center",
+      "cited_chunk_ids": [
+        "chunk_0221"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 9.18,
+      "prompt_eval_count": 1070,
+      "eval_count": 35
+    },
+    {
+      "id": "new_012",
+      "paper": "2010.00619_CAMELS",
+      "question": "What brand of network switches connected the compute nodes in the CAMELS project?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0146",
+        "chunk_0018",
+        "chunk_0069",
+        "chunk_0157",
+        "chunk_0116"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Hastie et al. 2009\",\n  \"sources\": [\"chunk_0146\"]\n}",
+      "parsed_answer": "Hastie et al. 2009",
+      "cited_chunk_ids": [
+        "chunk_0146"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 9.65,
+      "prompt_eval_count": 1150,
+      "eval_count": 32
+    },
+    {
+      "id": "new_013",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "How many hours did the authors spend manually reviewing papers for this survey?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0013",
+        "chunk_0020",
+        "chunk_0021",
+        "chunk_0100",
+        "chunk_0002"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"Not found in the retrieved excerpts.\",\n  \"sources\": []\n}",
+      "parsed_answer": "Not found in the retrieved excerpts.",
+      "cited_chunk_ids": [],
+      "status": "abstained",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 8.96,
+      "prompt_eval_count": 1161,
+      "eval_count": 20
+    },
+    {
+      "id": "new_014",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "What is the name of the software used to generate the diagrams in Figure 1?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0018",
+        "chunk_0071",
+        "chunk_0040",
+        "chunk_0024",
+        "chunk_0060"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"SlimPLM\",\n  \"sources\": [\"chunk_0071\"]\n}",
+      "parsed_answer": "SlimPLM",
+      "cited_chunk_ids": [
+        "chunk_0071"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 9.16,
+      "prompt_eval_count": 1150,
+      "eval_count": 24
+    },
+    {
+      "id": "new_016",
+      "paper": "2405.06211_RAG_Survey",
+      "question": "Which specific office building at the university was the RAG survey written in?",
+      "answerable": false,
+      "expected_answer": null,
+      "evidence_span": null,
+      "retriever": "bm25",
+      "retrieved_chunk_ids": [
+        "chunk_0000",
+        "chunk_0003",
+        "chunk_0002",
+        "chunk_0021",
+        "chunk_0034"
+      ],
+      "gold_in_top5": null,
+      "answer_in_context": null,
+      "raw_model_output": "{\n  \"answer\": \"The Hong Kong Polytechnic University\",\n  \"sources\": [\"chunk_0000\", \"chunk_0003\", \"chunk_0021\", \"chunk_0034\"]\n}",
+      "parsed_answer": "The Hong Kong Polytechnic University",
+      "cited_chunk_ids": [
+        "chunk_0000",
+        "chunk_0003",
+        "chunk_0021",
+        "chunk_0034"
+      ],
+      "status": "answered",
+      "error_message": null,
+      "is_correct_proxy": null,
+      "citation_info": {
+        "at_least_one_gold": null,
+        "citation_precision": null,
+        "valid_cited_ids": [],
+        "cited_chunk_contains_answer": null
+      },
+      "latency_seconds": 11.91,
+      "prompt_eval_count": 1271,
+      "eval_count": 52
+    }
+  ]
+}

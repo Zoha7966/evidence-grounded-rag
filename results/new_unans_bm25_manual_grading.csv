@@ -1,0 +1,13 @@
+id,paper,question,answerable,expected_answer,parsed_answer,status,manual_correct,manual_supported,notes
+new_001,Attention_is_all_you_need,How much did the 8 NVIDIA P100 GPUs cost in total in USD?,False,,Not found in the retrieved excerpts.,abstained,y,,
+new_002,Attention_is_all_you_need,Which version of the Python programming language was used for the implementation?,False,,PE pos+k can be represented as a linear function of PE pos,answered,n,,
+new_004,Attention_is_all_you_need,What was the humidity level in the data center during the training of the base model?,False,,41.29%,answered,n,,
+new_005,1512.03385_ResNet,How many watts of power did each GPU consume on average during the ResNet training?,False,,Not found in the retrieved excerpts.,abstained,y,,
+new_006,1512.03385_ResNet,What is the name of the lead engineer at Microsoft who approved the ResNet project?,False,,Kaiming He,answered,n,,
+new_008,1512.03385_ResNet,What was the ambient temperature in the lab where the ResNet experiments were conducted?,False,,Not found in the retrieved excerpts.,abstained,y,,
+new_009,2010.00619_CAMELS,What was the total cost in Euros of the storage system used to hold the CAMELS simulation data?,False,,Not found in the retrieved excerpts.,abstained,y,,
+new_010,2010.00619_CAMELS,Who is the system administrator of the supercomputer used for the CAMELS simulations?,False,,Popeye-Simons cluster at the San Diego Supercomputer Center,answered,n,,
+new_012,2010.00619_CAMELS,What brand of network switches connected the compute nodes in the CAMELS project?,False,,Hastie et al. 2009,answered,n,,
+new_013,2405.06211_RAG_Survey,How many hours did the authors spend manually reviewing papers for this survey?,False,,Not found in the retrieved excerpts.,abstained,y,,
+new_014,2405.06211_RAG_Survey,What is the name of the software used to generate the diagrams in Figure 1?,False,,SlimPLM,answered,n,,
+new_016,2405.06211_RAG_Survey,Which specific office building at the university was the RAG survey written in?,False,,The Hong Kong Polytechnic University,answered,n,,

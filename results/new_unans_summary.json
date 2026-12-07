@@ -1,0 +1,27 @@
+{
+  "bm25": {
+    "n": 12,
+    "manual_correct_abstain": 5,
+    "auto_status_abstained": 5,
+    "auto_vs_manual_disagree": []
+  },
+  "hybrid": {
+    "n": 12,
+    "manual_correct_abstain": 5,
+    "auto_status_abstained": 4,
+    "auto_vs_manual_disagree": [
+      "new_010"
+    ]
+  },
+  "paired": {
+    "n": 12,
+    "both_correct": 4,
+    "both_wrong": 6,
+    "only_bm25_correct": [
+      "new_001"
+    ],
+    "only_hybrid_correct": [
+      "new_010"
+    ]
+  }
+}

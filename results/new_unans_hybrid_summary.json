@@ -1,0 +1,23 @@
+{
+  "total_questions": 12,
+  "error_count": "0/12",
+  "answerable_metrics": {
+    "count": 0,
+    "correct_proxy": "0/0",
+    "over_abstention": "0/0",
+    "gold_in_top5_count": "0/0",
+    "answer_in_context_count": "0/0",
+    "gold_in_top5_true_correct": "0/0",
+    "gold_in_top5_false_correct": "0/0",
+    "citation_at_least_one_gold": "0/0",
+    "cited_chunk_contains_answer": "0/0",
+    "citation_precision_description": "fraction of cited chunks that are gold chunks",
+    "short_answers_count": "0/0",
+    "caveat_note": "answer_in_context and cited_chunk_contains_answer are lenient and noisy for answers shorter than 5 characters."
+  },
+  "unanswerable_metrics": {
+    "count": 12,
+    "abstention_accuracy": "4/12",
+    "false_answer_rate": "8/12"
+  }
+}
