@@ -1,0 +1,21 @@
+results/README.md
+bm25_c120_o0_noprefix.json = retrieval run with the question prefix removed
+bm25_c120_o20.json = retrieval run with top-20 chunks
+bm25_c120_o20_noprefix.json = retrieval run with the question prefix removed (o20)
+bm25_c120_o40_noprefix.json = retrieval run with top-40 chunks
+bm25_c180_o20_noprefix.json = retrieval run with top-180 chunks
+bm25_c60_o20_noprefix.json = retrieval run with top-60 chunks
+dense_c120_o0_noprefix.json = retrieval run with dense retriever, top-120 chunks
+dense_c120_o20.json = retrieval run with dense retriever, top-20 chunks
+dense_c120_o20_noprefix.json = retrieval run with dense retriever, top-20 chunks (noprefix)
+dense_c120_o40_noprefix.json = retrieval run with dense retriever, top-40 chunks
+dense_c180_o20_noprefix.json = retrieval run with dense retriever, top-180 chunks
+dense_c60_o20_noprefix.json = retrieval run with dense retriever, top-60 chunks
+gen_*.json = generation outputs
+gen_bm25.json = generation outputs (bm25 retriever)
+gen_hybrid.json = generation outputs (hybrid retriever)
+*_manual_grading.csv = manual grades
+new_unans_* = the 12 new unanswerable questions
+proxy_v4_summary.json = proxy summary v4
+summary_table.md = summary table of results
+figures/ = generated figures
