@@ -21,3 +21,7 @@ memory/
 results/grading_sheet*.md
 scripts/create_grading.py
 scripts/part2_table_v2.py
+legacy/*.pdf
+legacy/*.npy
+/scripts/
+/prompt_*.txt

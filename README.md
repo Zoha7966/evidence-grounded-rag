@@ -66,7 +66,7 @@ python src/rag/hybrid_manual_summary.py
 python src/rag/new_unans_summary.py
 python src/rag/make_report_assets.py
 
-# 5. Tests
+# 5. Tests (one test needs the paper text in data/processed and is skipped without it)
 python -m pytest -q
 ```
 
